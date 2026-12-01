@@ -1,0 +1,29 @@
+# Conda environment for running and writing the notebooks, as an alternative to .venv/.
+#   conda env create -f environment.yml
+#   conda activate odet-training
+name: odet-training
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  # odet_meteo
+  - numpy
+  - plotly
+  - xarray
+  - netcdf4
+  # building, previewing and writing the book
+  - ipykernel
+  - jupyterlab
+  - nodejs
+  # the reference notebooks Module3/Module4 and unit2MC/Functions
+  - matplotlib
+  - cartopy
+  - metpy
+  - scipy
+  - pandas
+  - ipywidgets
+  - ipympl
+  - pip
+  - pip:
+      - jupyter-book==2.1.6
+      - -e .

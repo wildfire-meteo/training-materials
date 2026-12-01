@@ -4,11 +4,15 @@ project:
   description: Skew-T log-p diagrams and wildfire-atmosphere interactions, for the ODET training.
   github: https://github.com/wildfire-meteo/training-materials
   license: Apache-2.0
+  bibliography:
+    - references.bib
   exclude:
     - Module*.ipynb
     - unit2MC/**
     - CLAUDE.md
+    - FMoisture.ipynb
   toc:
     - file: notebooks/1_introduction_skewt.ipynb
+    - file: notebooks/2_plume_input.ipynb
 site:
   template: book-theme

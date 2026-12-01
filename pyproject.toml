@@ -18,4 +18,4 @@ build-backend = "setuptools.build_meta"
 include = ["odet_meteo*"]
 
 [tool.setuptools.package-data]
-odet_meteo = ["data/*.nc"]
+odet_meteo = ["data/*.nc", "data/*.csv"]
