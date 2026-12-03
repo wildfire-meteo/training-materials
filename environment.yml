@@ -5,14 +5,14 @@ name: odet-training
 channels:
   - conda-forge
 dependencies:
-  - python=3.12
-  # odet_meteo
-  - numpy
-  - plotly
-  - xarray
-  - netcdf4
+  - python=3.13
+  # odet_meteo; versions as pinned in requirements.txt, which builds the published book
+  - numpy=2.5.3
+  - plotly=7.1.0
+  - xarray=2026.7.0
+  - netcdf4=1.7.4
   # building, previewing and writing the book
-  - ipykernel
+  - ipykernel=7.3.0
   - jupyterlab
   - nodejs
   # the reference notebooks Module3/Module4 and unit2MC/Functions

@@ -33,13 +33,23 @@ jobs:
           node-version: 22.x
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
+      - name: Check that every notebook uses the kernel registered below
+        run: |
+          python - <<'PY'
+          import glob, json, sys
+          bad = [f for f in sorted(glob.glob("notebooks/*.ipynb"))
+                 if json.load(open(f))["metadata"].get("kernelspec", {}).get("name") != "odet-training"]
+          if bad:
+              sys.exit("Set the kernel to 'odet-training' in: " + ", ".join(bad))
+          PY
       - name: Install Jupyter Book and odet_meteo
         run: pip install -r requirements.txt
       - name: Register the kernel the notebooks are saved with
         run: python -m ipykernel install --user --name odet-training --display-name "Python (ODET training)"
       - name: Build the book, executing the notebooks
-        run: jupyter book build --html --execute
+        # --strict: stop on errors (a failing cell, a missing image) instead of publishing them
+        run: jupyter book build --html --execute --strict --ci
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _build/html

@@ -15,4 +15,5 @@ project:
     - file: notebooks/1_introduction_skewt.ipynb
     - file: notebooks/2_plume_input.ipynb
 site:
-  template: book-theme
+  # Pinned: the newest theme supported by jupyter-book in requirements.txt. Change both together.
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip

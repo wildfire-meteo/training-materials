@@ -1,4 +1,10 @@
 # What builds the book: Jupyter Book, a kernel to execute the notebooks, and odet_meteo.
+# Pinned to the versions the book was last built and checked with; upgrade deliberately,
+# rebuild with ./preview.sh, and check the figures before committing new pins.
 jupyter-book==2.1.6
-ipykernel
+ipykernel==7.3.0
+numpy==2.5.3
+plotly==7.1.0
+xarray==2026.7.0
+netCDF4==1.7.4
 -e .
